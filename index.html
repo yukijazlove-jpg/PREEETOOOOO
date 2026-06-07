@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🎉</title>
+    <style>
+        :root {
+            --bg-color: #f7f9fc;
+            --card-bg: #ffffff;
+            --primary-color: #6c5ce7;
+            --accent-color: #ff7675;
+            --text-color: #2d3436;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #636e72;
+        }
+
+        .box-container {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1000px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            padding: 30px;
+            width: 250px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(108, 92, 231, 0.15);
+            border-color: var(--primary-color);
+        }
+
+        .card .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin: 10px 0;
+            color: var(--text-color);
+        }
+
+        /* Modal / Pop-up Styling */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #b2bec3;
+        }
+
+        .close-btn:hover {
+            color: var(--accent-color);
+        }
+
+        .modal h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .modal p {
+            line-height: 1.6;
+            color: #2d3436;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Happy Birthday, Bestie! 🎂</h1>
+        <p>Even though we are miles apart, you are always my favorite person to hang out with. Click a box below whenever you need it.</p>
+    </header>
+
+    <div class="box-container">
+        <!-- Box 1 -->
+        <div class="card" onclick="openModal('box1')">
+            <div class="icon">❤️</div>
+            <h3>Open When...</h3>
+            <p>You miss me or feel the distance.</p>
+        </div>
+
+        <!-- Box 2 -->
+        <div class="card" onclick="openModal('box2')">
+            <div class="icon">😂</div>
+            <h3>Open When...</h3>
+            <p>You desperately need a laugh.</p>
+        </div>
+
+        <!-- Box 3 -->
+        <div class="card" onclick="openModal('box3')">
+            <div class="icon">🌟</div>
+            <h3>Open When...</h3>
+            <p>It's your actual birthday moment.</p>
+        </div>
+    </div>
+
+    <!-- The Pop-up Modal -->
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Title Here</h2>
+            <p id="modalText">Text Here</p>
+        </div>
+    </div>
+
+    <script>
+        // Content for the boxes. Customize the text inside the backticks (``) below!
+        const boxContent = {
+            box1: {
+                title: "I'm always just a text away! 🌍",
+                text: "Distance doesn't mean anything when a friendship is this real. Whenever you feel lonely or miss our hangouts, just remember I am probably sitting at my desk waiting for you to ping me. Open up Discord or WhatsApp and send me a random letter right now—I'll reply as soon as I see it!"
+            },
+            box2: {
+                title: "Remember that one time... 🤔",
+                text: "If you need a laugh, just remember the time we completely failed at that game, or when we stayed up way too late talking about the most ridiculous things. (Insert your own specific inside joke here!). You always know how to make me laugh, so I hope this brings a smile to your face today."
+            },
+            box3: {
+                title: "Happy Birthday to my Online Bestie! 🎉",
+                text: "I am so incredibly lucky to have met you online. You make my days brighter, gaming more fun, and life a lot less boring. Thank you for being the amazing person you are. I hope you have the most incredible day today, full of cake and your favorite things. I'll be celebrating you from across the world! 🥳"
+            }
+        };
+
+        function openModal(boxId) {
+            const modal = document.getElementById("myModal");
+            const title = document.getElementById("modalTitle");
+            const text = document.getElementById("modalText");
+
+            title.innerText = boxContent[boxId].title;
+            text.innerText = boxContent[boxId].text;
+
+            modal.style.display = "flex";
+        }
+
+        function closeModal() {
+            document.getElementById("myModal").style.display = "none";
+        }
+
+        // Close the modal if she clicks outside of the pop-up box
+        window.onclick = function(event) {
+            const modal = document.getElementById("myModal");
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
